@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#040310" />
+    <meta
+      name="description"
+      content="Aria Gomes, full stack developer in Canada. Explore selected projects, skills and contact information."
+    />
+    <link rel="icon" href="/mark.svg" />
+    <title>Aria Gomes - Portfolio</title>
+  </head>
+  <body style="margin: 0; background: #040310">
+    <!-- A self-contained first paint while the application bundle downloads. -->
+    <style>
+      #launch {
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        background: radial-gradient(
+          ellipse at 50% 47%,
+          #20123e 0%,
+          #0b0820 40%,
+          #040310 75%
+        );
+        color: #e2dcff;
+        transition: opacity 0.45s ease;
+        touch-action: pinch-zoom;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-touch-callout: none;
+      }
+      #launch.ready {
+        opacity: 0;
+        pointer-events: none;
+      }
+      #launch svg {
+        width: min(84vw, 360px);
+        overflow: visible;
+      }
+      #launch .orbit {
+        transform-origin: 180px 105px;
+        animation: orbit 2.4s linear infinite;
+      }
+      #launch .core {
+        animation: pulse 2s ease-in-out infinite alternate;
+      }
+      #launch span {
+        font:
+          11px ui-monospace,
+          monospace;
+        text-transform: uppercase;
+        letter-spacing: 0.25em;
+        margin: 12px 0 30px;
+      }
+      @keyframes orbit {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes pulse {
+        from {
+          opacity: 0.6;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #launch .orbit,
+        #launch .core {
+          animation: none;
+        }
+        #launch {
+          transition: none;
+        }
+      }
+    </style>
+    <div id="launch" role="status">
+      <svg viewBox="0 0 360 210" aria-hidden="true" fill="none">
+        <defs>
+          <linearGradient id="plasma">
+            <stop stop-color="#60c8ff" stop-opacity="0" />
+            <stop offset=".28" stop-color="#8dcaff" />
+            <stop offset=".5" stop-color="#faf6ff" />
+            <stop offset=".72" stop-color="#f896ed" />
+            <stop offset="1" stop-color="#ff8554" stop-opacity="0" />
+          </linearGradient>
+          <radialGradient id="corona">
+            <stop offset=".46" stop-color="#fff" />
+            <stop offset=".51" stop-color="#c793ff" />
+            <stop offset=".62" stop-color="#9249ff" stop-opacity=".4" />
+            <stop offset="1" stop-color="#733fff" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <path
+          stroke="#cbb9ff"
+          stroke-linecap="round"
+          stroke-dasharray=".1 1"
+          stroke-width="2"
+          d="M41 55h1m37 112h1m36-141h1m161 18h1m25 88h1m-63 43h1m-190-49h1m269-62h1"
+        />
+        <g transform="rotate(-12 180 105)">
+          <circle class="core" cx="180" cy="105" r="88" fill="url(#corona)" />
+          <circle
+            cx="180"
+            cy="105"
+            r="43"
+            fill="#050313"
+            stroke="#f4defe"
+            stroke-width="1.6"
+          />
+          <ellipse cx="180" cy="105" rx="174" ry="3" fill="url(#plasma)" />
+          <ellipse
+            cx="180"
+            cy="105"
+            rx="150"
+            ry="9"
+            stroke="url(#plasma)"
+            opacity=".5"
+          />
+          <g class="orbit">
+            <circle
+              cx="180"
+              cy="105"
+              r="55"
+              stroke="#ddcaff"
+              stroke-opacity=".24"
+            />
+            <path
+              d="M125 105a55 55 0 0 1 55-55"
+              stroke="url(#plasma)"
+              stroke-width="2"
+            />
+            <circle cx="180" cy="50" r="3.2" fill="white" />
+          </g>
+        </g>
+      </svg>
+      <span>Loading</span>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
